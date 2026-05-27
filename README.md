@@ -1,5 +1,9 @@
 # 教学智能生成系统 - Flask Web应用
 
+## 📖 项目简介
+
+Teaching AI System 是一个智能化的教学辅助系统，能够根据教师提供的教学大纲（Word）和PPT，自动生成个性化试卷和课件。
+
 ## 🚀 快速安装
 
 ### 1. 克隆项目
@@ -28,6 +32,9 @@ python app.py
 
 # 或指定端口
 python app.py --port 8080
+
+# 后台运行
+nohup python app.py > app.log 2>&1 &
 ```
 
 ### 4. 访问系统
@@ -54,36 +61,64 @@ python app.py --port 8080
 
 ## 🔧 技术栈
 
+### 后端
 - Python 3.8+
 - Flask 2.0+
-- PyMuPDF, python-pptx, python-docx
-- PyTorch + Transformers
+- PyMuPDF (PDF解析)
+- python-pptx (PPT解析)
+- python-docx (Word解析)
+- PyTorch + Transformers (AI模型)
+
+### 前端
+- HTML5
+- CSS3
+- JavaScript (ES6+)
 
 ## 📦 项目结构
 
 ```
 teaching-ai/
 ├── app/                    # 应用程序核心
+│   ├── __init__.py         # Flask应用初始化
+│   ├── models/             # 数据库模型
+│   ├── routes/             # Web路由
+│   └── utils/              # 工具函数
 ├── templates/              # Web模板
-├── static/                 # 静态资源
+├── static/                 # 静态资源（CSS, JS）
 ├── uploads/                # 上传文件目录
 ├── requirements.txt       # Python依赖
-└── app.py                 # 主程序入口
+├── app.py                 # 主程序入口
+└── README.md              # 本文件
 ```
 
 ## 🐛 常见问题
 
-### 端口被占用？
+### Q1: 端口被占用？
 ```bash
 python app.py --port 8080
 ```
 
-### 依赖安装失败？
+### Q2: Python依赖安装失败？
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+### Q3: 如何后台运行？
+```bash
+nohup python app.py > app.log 2>&1 &
+```
+
+## 📞 联系方式
+
+- 项目地址: https://gitlab.sigmai.net/hzj2026/teaching-ai
+- 问题反馈: 在 GitLab Issues 中提交
+
+## 📄 许可证
+
+MIT License
+
 ---
 
-**项目地址**: https://gitlab.sigmai.net/hzj2026/teaching-ai
+**版本**: v1.0.0  
+**最后更新**: 2026年5月
