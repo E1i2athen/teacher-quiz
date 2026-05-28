@@ -1,13 +1,46 @@
-# teaching-ai
-教学智能生成系统 - Flask Web应用
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
 
-## 快速开始
+# Virtual Environment
+venv/
+ENV/
+env/
 
-```bash
-git clone https://gitlab.sigmai.net/hzj2026/teaching-ai.git
-cd teaching-ai
-pip install -r requirements.txt
-python app.py
-```
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
 
-然后访问 http://localhost:5000
+# Uploads
+uploads/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deploy
+.render.yaml
+DEPLOY_RENDER.md

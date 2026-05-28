@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching AI System - 教学智能生成系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .logo .subtitle {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .btn-custom {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-custom:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1><i class="bi bi-graduation-cap"></i> Teaching AI System</h1>
+            <div class="subtitle">教学智能生成系统 - 让教学更轻松</div>
+        </div>
+
+        <!-- 文件上传 -->
+        <div class="form-section">
+            <h3><i class="bi bi-file-earmark-text"></i> 上传教学材料</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="upload-area" id="docUpload">
+                        <i class="bi bi-file-earmark-word"></i>
+                        <h5>上传教学大纲</h5>
+                        <p class="text-muted">支持 .docx 格式</p>
+                        <input type="file" id="docFile" accept=".docx" style="display: none;">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="upload-area" id="pptUpload">
+                        <i class="bi bi-file-earmark-play"></i>
+                        <h5>上传PPT课件</h5>
+                        <p class="text-muted">支持 .pptx 格式</p>
+                        <input type="file" id="pptFile" accept=".pptx" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 功能选择 -->
+        <div class="form-section">
+            <h3><i class="bi bi-gear"></i> 选择生成功能</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex align-items-center p-3 bg-light rounded" onclick="selectFeature('quiz')">
+                        <i class="bi bi-file-earmark-text feature-icon"></i>
+                        <div>
+                            <h5>生成试卷</h5>
+                            <p class="text-muted mb-0">根据教学大纲自动生成试卷</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex align-items-center p-3 bg-light rounded" onclick="selectFeature('ppt')">
+                        <i class="bi bi-file-earmark-play feature-icon"></i>
+                        <div>
+                            <h5>生成课件</h5>
+                            <p class="text-muted mb-0">根据PPT重构优化课件</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="form-section text-center">
+            <button class="btn btn-custom btn-lg" onclick="generateContent()">
+                <i class="bi bi-lightning"></i> 生成内容
+            </button>
+        </div>
+
+        <!-- 特性介绍 -->
+        <div class="row text-center mt-4">
+            <div class="col-md-4">
+                <i class="bi bi-robot feature-icon"></i>
+                <h5>AI智能生成</h5>
+                <p class="text-muted">基于人工智能技术，智能分析教学内容</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-sliders feature-icon"></i>
+                <h5>灵活配置</h5>
+                <p class="text-muted">支持自定义题型、分值和数量</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-speedometer feature-icon"></i>
+                <h5>高效便捷</h5>
+                <p class="text-muted">一键生成，快速导出</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Teaching AI System | 版本 v1.0.0</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js"></script>
+    <script>
+        // 文件上传处理
+        $('#docUpload').click(function() {
+            $('#docFile').click();
+        });
+        
+        $('#docFile').change(function() {
+            if (this.files.length > 0) {
+                $('#docUpload').find('h5').text(this.files[0].name);
+                $('#docUpload').css('border-color', '#22c55e');
+            }
+        });
+        
+        $('#pptUpload').click(function() {
+            $('#pptFile').click();
+        });
+        
+        $('#pptFile').change(function() {
+            if (this.files.length > 0) {
+                $('#pptUpload').find('h5').text(this.files[0].name);
+                $('#pptUpload').css('border-color', '#22c55e');
+            }
+        });
+
+        // 功能选择
+        let selectedFeature = 'quiz';
+
+        function selectFeature(feature) {
+            selectedFeature = feature;
+            $('.d-flex').removeClass('border-primary');
+            $('.d-flex').find('.feature-icon').css('color', '#64748b');
+            
+            $(event.currentTarget).find('.feature-icon').css('color', '#2563eb');
+            $(event.currentTarget).find('.feature-icon').addClass('border-primary');
+        }
+
+        // 生成内容
+        function generateContent() {
+            const docFile = $('#docFile')[0].files[0];
+            const pptFile = $('#pptFile')[0].files[0];
+
+            if (!docFile && !pptFile) {
+                alert('请至少上传一个教学材料文件');
+                return;
+            }
+
+            const formData = new FormData();
+            if (docFile) formData.append('file', docFile);
+            if (pptFile) formData.append('file', pptFile);
+            formData.append('type', selectedFeature);
+
+            // 显示加载动画
+            const btn = $('button');
+            const originalText = btn.html();
+            btn.html('<i class="bi bi-hourglass-split"></i> 处理中...');
+            btn.prop('disabled', true);
+
+            // 模拟API调用
+            setTimeout(() => {
+                alert('内容生成成功！\n\n功能: ' + (selectedFeature === 'quiz' ? '生成试卷' : '生成课件') + 
+                      '\n文档: ' + (docFile ? docFile.name : '无') + 
+                      '\nPPT: ' + (pptFile ? pptFile.name : '无'));
+                
+                btn.html(originalText);
+                btn.prop('disabled', false);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
